@@ -1,6 +1,6 @@
 Package: CSDownscale
 Title: Statistical Downscaling of Climate Predictions
-Version: 0.0.1
+Version: 0.0.2
 Authors@R: c(
     person("BSC-CNS", role = c("aut", "cph")),
     person("Jaume", "Ramon", , "jaumeramong@gmail.com", role = "aut", comment = c(ORCID = "0000-0003-2818-5206")),
@@ -14,7 +14,8 @@ Authors@R: c(
     person("Raul", "Marcos", , "raul.marcos@bsc.es", role = "ctb"),
     person("Alba", "Llabrés-Brustenga", , "alba.llabres@bsc.es", role = "ctb"),
     person("Verónica", "Torralba", , "veronica.torralba@bsc.es", role = "ctb"),
-    person("Theertha", "Kariyathan", , "theertha.kariyathan@bsc.es", role = c("cre", "ctb")))
+    person("Theertha", "Kariyathan", , "theertha.kariyathan@bsc.es", role = c("ctb")),
+    person("Victòria", "Agudetse", , "victoria.agudetse@bsc.es", role = c("cre")))
 Description: Statistical downscaling and bias correction of climate predictions.
     It includes implementations of commonly used methods such as Analogs,
     Linear Regression, Logistic Regression, and Bias Correction techniques,
@@ -38,7 +39,7 @@ SystemRequirements: cdo
 Encoding: UTF-8
 RoxygenNote: 7.3.1
 NeedsCompilation: no
-Packaged: 2025-12-11 13:03:32 UTC; tkariyat
+Packaged: 2026-03-04 08:15:07 UTC; vagudets
 Author: BSC-CNS [aut, cph],
   Jaume Ramon [aut] (ORCID: <https://orcid.org/0000-0003-2818-5206>),
   Eren Duzenli [aut] (ORCID: <https://orcid.org/0000-0002-7296-4496>),
@@ -52,7 +53,8 @@ Author: BSC-CNS [aut, cph],
   Raul Marcos [ctb],
   Alba Llabrés-Brustenga [ctb],
   Verónica Torralba [ctb],
-  Theertha Kariyathan [cre, ctb]
-Maintainer: Theertha Kariyathan <theertha.kariyathan@bsc.es>
+  Theertha Kariyathan [ctb],
+  Victòria Agudetse [cre]
+Maintainer: Victòria Agudetse <victoria.agudetse@bsc.es>
 Repository: CRAN
-Date/Publication: 2025-12-17 10:10:38 UTC
+Date/Publication: 2026-03-05 12:20:15 UTC

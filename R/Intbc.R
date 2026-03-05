@@ -63,6 +63,9 @@
 #'year are excluded, so that when building the correction function for a given year, no data 
 #'from that year are used. Default to TRUE.
 #'@param ... additional arguments passed to internal methods
+#'@import CSTools 
+#'@import abind
+#'@importFrom ClimProjDiags Subset
 #'@return An 's2dv' object. The element 'data' contains the dowscaled field, 'lat' the
 #'downscaled latitudes, and 'lon' the downscaled longitudes.
 #'@examples

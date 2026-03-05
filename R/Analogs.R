@@ -82,7 +82,12 @@
 #'It is recommended to be set to TRUE. Default to TRUE.
 #'@param ncores an integer indicating the number of cores to use in parallel computation. 
 #'The default value is NULL.
+#'@import multiApply
 #'@import CSTools
+#'@importFrom s2dv InsertDim CDORemap
+#'@importFrom ClimProjDiags Subset
+#'@importFrom utils head
+#'@importFrom stats cor weighted.mean dist
 #'@return An 's2dv_cube' object. The element 'data' contains the dowscaled field, 'lat' the
 #'downscaled latitudes, and 'lon' the downscaled longitudes. If fun_analog is set to NULL
 #'(default), the output array in 'data' also contains the dimension 'analog' with the best 

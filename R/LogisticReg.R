@@ -78,6 +78,7 @@
 #'@import s2dv
 #'@importFrom ClimProjDiags Subset
 #'@importFrom stats sd
+#'@importFrom easyVerification convert2prob
 #'
 #'@seealso \code{\link[nnet]{multinom}}
 #'
@@ -248,6 +249,7 @@ CST_LogisticReg <- function(exp, obs, exp_cor = NULL, target_grid, int_method = 
 #'@import abind
 #'@import s2dv
 #'@importFrom ClimProjDiags Subset
+#'@importFrom stats sd
 #'@importFrom easyVerification convert2prob
 #'
 #'@seealso \code{\link[nnet]{multinom}}

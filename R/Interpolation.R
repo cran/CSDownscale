@@ -53,6 +53,9 @@
 #'if (Sys.which("cdo") != "") {
 #'res <- CST_Interpolation(exp = exp, method_remap = 'conservative', target_grid = 'r1280x640')
 #'}
+#'@import multiApply
+#'@import s2dv
+#'@importFrom plyr laply 
 #'@export
 CST_Interpolation <- function(exp, points = NULL, method_remap = NULL, target_grid = NULL, 
                               lat_dim = "lat", lon_dim = "lon", region = NULL, 
@@ -137,8 +140,8 @@ CST_Interpolation <- function(exp, points = NULL, method_remap = NULL, target_gr
 #'@param ncores an integer indicating the number of cores to use in parallel computation. 
 #'The default value is NULL.
 #'@import multiApply
-#'@import plyr 
 #'@import s2dv 
+#'@importFrom plyr laply 
 #'
 #'@return An list of three elements. 'data' contains the dowscaled field, 'lat' the
 #'downscaled latitudes, and 'lon' the downscaled longitudes.  
@@ -280,12 +283,12 @@ Interpolation <- function(exp, lats, lons, points = NULL, source_file = NULL, me
   #----------------------------------
   if (is.null(points)) {
     
-    res <- CDORemap(data_array = exp,
-                    lats = lats,
-                    lons = lons,
-                    grid = target_grid,
-                    method = method_remap,
-                    crop = region)
+    res <- s2dv::CDORemap(data_array = exp,
+                          lats = lats,
+                          lons = lons,
+                          grid = target_grid,
+                          method = method_remap,
+                          crop = region)
 
     # Return a list
     res <- list(data = res$data_array, obs = NULL, lon = res$lons, lat = res$lats)
@@ -738,9 +741,10 @@ Interpolation <- function(exp, lats, lons, points = NULL, source_file = NULL, me
   #-----------------
   # Retrieve with multiApply
   #-----------------
-  sub_mdata <- Apply(mdata, target_dims = list(c(latdim, londim)), 
-                     fun = function(x) {laply(1:length(is),function(k) { x[js[k],is[k]] }) }, 
-                     ncores = ncores)$output1
+  sub_mdata <- multiApply::Apply(mdata, target_dims = list(c(latdim, londim)), 
+                                 fun = function(x) {plyr::laply(1:length(is),function(k) 
+                                                                         { x[js[k],is[k]] }) }, 
+                                 ncores = ncores)$output1
   names(dim(sub_mdata))[1] <- "gridpoint"
 
   #-----------------
@@ -766,9 +770,10 @@ Interpolation <- function(exp, lats, lons, points = NULL, source_file = NULL, me
   #-----------------
   #interp_data <- apply(weighted_data, -gpdim, function(x) { rowsum(x, weights.df$locid) }) 
   #names(dim(interp_data))[1] <- "location"
-  interp_data <- Apply(weighted_data, target_dims = gpdim, fun = function(x) { 
-    rowsum(x, weights.df$locid)}, output_dims = c("location", "aux"),
-    ncores = ncores)$output1
+  interp_data <- multiApply::Apply(weighted_data, target_dims = gpdim, fun = function(x) { 
+                                     rowsum(x, weights.df$locid)}, 
+                                   output_dims = c("location", "aux"),
+                                   ncores = ncores)$output1
   
   return(interp_data)
 }

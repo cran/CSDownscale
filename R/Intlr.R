@@ -90,6 +90,7 @@
 #'@import s2dv 
 #'@importFrom ClimProjDiags Subset
 #'@importFrom CSTools SplitDim
+#'@importFrom stats prcomp na.omit predict lm
 #'
 #'@return A list with two s2dv_cube objects, exp and obs, each with 
 #'elements 'data' containing the downscaled field, 'coords' containing the 
