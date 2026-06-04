@@ -31,7 +31,7 @@ the dimensions latitude, longitude, start date and member. The object is expecte
 already subset for the desired region. Data can be in one or two integrated regions, e.g.,
 crossing the Greenwich meridian. To get the correct results in the latter case,
 the borders of the region should be specified in the parameter 'region'. See parameter
-'region'.}
+' region'.}
 
 \item{obs}{an 's2dv object' containing the observational field. The object
 must have, at least, the dimensions latitude, longitude and start date. The object is
@@ -47,7 +47,7 @@ It must be a grid recognised by CDO or a NetCDF file.}
 
 \item{bc_method}{a character vector indicating the bias adjustment method to be applied after
 the interpolation. Accepted methods are 'quantile_mapping', 'bias', 'evmos',
-'mse_min', 'crps_min', 'rpc-based'. The abbreviations 'qm' can also be used.}
+' mse_min', 'crps_min', 'rpc-based'. The abbreviations 'qm' can also be used.}
 
 \item{int_method}{a character vector indicating the regridding method to be passed to CDORemap.
 Accepted methods are "con", "bil", "bic", "nn", "con2". If "nn" method is to be used, CDO_1.9.8
@@ -70,13 +70,13 @@ in exp and obs. Default set to "lat".}
 in exp and obs. Default set to "lon".}
 
 \item{sdate_dim}{a character vector indicating the start date dimension name in the element
-'data' in exp and obs. Default set to "sdate".}
+' data' in exp and obs. Default set to "sdate".}
 
 \item{member_dim}{a character vector indicating the member dimension name in the element
-'data' in exp and obs. Default set to "member".}
+' data' in exp and obs. Default set to "member".}
 
 \item{time_dim}{a character vector indicating the time dimension name in the element
-'data' in exp and obs. Default set to "time".}
+' data' in exp and obs. Default set to "time".}
 
 \item{region}{a numeric vector indicating the borders of the downscaling region.
 It consists of four elements in this order: lonmin, lonmax, latmin, latmax. lonmin refers
@@ -113,13 +113,15 @@ exp_lons <- 1:5
 exp_lats <- 1:4
 obs <- rnorm(900)
 dim(obs) <- c(lat = 12, lon = 15, sdate = 5)
-obs_lons <- seq(1,5, 4/14)
-obs_lats <- seq(1,4, 3/11)
+obs_lons <- seq(1, 5, 4 / 14)
+obs_lats <- seq(1, 4, 3 / 11)
 exp <- CSTools::s2dv_cube(data = exp, coords = list(lat = exp_lats, lon = exp_lons))
 obs <- CSTools::s2dv_cube(data = obs, coords = list(lat = obs_lats, lon = obs_lons))
 if (Sys.which("cdo") != "") {
-res <- CST_Intbc(exp = exp, obs = obs, target_grid = 'r1280x640', 
-                bc_method = 'bias', int_method = 'conservative')
+  res <- CST_Intbc(
+    exp = exp, obs = obs, target_grid = "r1280x640",
+    bc_method = "bias", int_method = "conservative"
+  )
 }
 }
 \author{

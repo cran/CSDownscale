@@ -1,4 +1,11 @@
-# CSDownscale 0.0.1 (Release date: 2026-03-04)
+# CSDownscale 0.0.3 (Release date: 2026-06-04)
+- The na.rm option has been removed from Intbc, as in the other CSDownscale functions. Within the scope of the library, it is always treated as TRUE.
+- The default value of the wet.day parameter in Intbc has been set to FALSE.
+- Errors caused by importing some functions from other packages have been resolved.
+- Update README.md
+- Add missing reference Ramon et al., 2021 to DESCRIPTION
+
+# CSDownscale 0.0.2 (Release date: 2026-03-04)
 - Maintainer change.
 - Specify dependency imports in Interpolation.R
 

@@ -1,6 +1,6 @@
 Package: CSDownscale
 Title: Statistical Downscaling of Climate Predictions
-Version: 0.0.2
+Version: 0.0.3
 Authors@R: c(
     person("BSC-CNS", role = c("aut", "cph")),
     person("Jaume", "Ramon", , "jaumeramong@gmail.com", role = "aut", comment = c(ORCID = "0000-0003-2818-5206")),
@@ -28,7 +28,11 @@ Description: Statistical downscaling and bias correction of climate predictions.
     the European Union Horizon Europe projects Impetus4Change (101081555) and ASPECT (101081460),
     the Wellcome Trust supported HARMONIZE project (224694/Z/21/Z), and the Spanish national project
     BOREAS (PID2022-140673OA-I00). Implements the methods described in
-    Duzenli et al. (2024) <doi:10.5194/egusphere-egu24-19420>.
+    'Ramon et al. (2021) <doi:10.1088/1748-9326/abe491>',
+    'Duzenli et al. (2024) <doi:10.5194/egusphere-egu24-19420>',
+    'Moreno-Montes et al. (2026) <doi:10.1016/j.cliser.2026.100639>',
+    'Duzenli et al. (2026) <doi:10.1038/s41598-026-45067-2>',
+    'Duzenli et al. (2026) <doi:10.1088/1748-9326/ae5c22>'.
 Depends: R (>= 3.6.0)
 Imports: CSTools, abind, multiApply, nnet, plyr, s2dv, ClimProjDiags,
         proxy, easyVerification
@@ -39,7 +43,7 @@ SystemRequirements: cdo
 Encoding: UTF-8
 RoxygenNote: 7.3.1
 NeedsCompilation: no
-Packaged: 2026-03-04 08:15:07 UTC; vagudets
+Packaged: 2026-06-04 09:29:34 UTC; vagudets
 Author: BSC-CNS [aut, cph],
   Jaume Ramon [aut] (ORCID: <https://orcid.org/0000-0003-2818-5206>),
   Eren Duzenli [aut] (ORCID: <https://orcid.org/0000-0002-7296-4496>),
@@ -57,4 +61,4 @@ Author: BSC-CNS [aut, cph],
   Victòria Agudetse [cre]
 Maintainer: Victòria Agudetse <victoria.agudetse@bsc.es>
 Repository: CRAN
-Date/Publication: 2026-03-05 12:20:15 UTC
+Date/Publication: 2026-06-04 13:10:02 UTC
